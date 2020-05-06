@@ -26,3 +26,37 @@ void main() {
 ### 参考サイト
 - https://qiita.com/_masaokb/items/fe77495db0aeba226d2a
 
+
+## Navigator
+
+### oush, pop
+- pushは普通にボタンを押す操作などをすればOK
+  - その後、await test.pumpAndSettle();
+- popはtester.pageBack()を使う
+  - https://api.flutter.dev/flutter/flutter_test/WidgetTester/pageBack.html
+
+### 遷移したかどうかのテスト
+https://stackoverflow.com/questions/50704647/how-to-test-navigation-via-navigator-in-flutter
+
+
+## 画像
+Image.networkはHttpClientがモックであるため、400や404になるらしい
+
+参考: https://qiita.com/kasa_le/items/9ab139f11bce1ce24235
+
+pubspec.yaml
+```yaml
+dev_dependencies:
+  image_test_utils: ^1.0.0
+```
+
+widget_test.dart
+```dart
+import 'package:image_test_utils/image_test_utils.dart';
+
+void main() {
+  testWidgets('image.network test',
+      (WidgetTester tester) async {
+    provideMockedNetworkImages(() async {
+      // 普通にテストできる
+```
