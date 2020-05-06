@@ -27,6 +27,15 @@ void main() {
 - https://qiita.com/_masaokb/items/fe77495db0aeba226d2a
 
 
+## Widgetの取得
+CheckBoxの値を取得するなどの際に、Widgetが欲しい時がある
+
+参考: https://github.com/flutter/flutter/blob/master/packages/flutter/test/material/checkbox_test.dart
+
+```dart
+expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, false);
+```
+
 ## Navigator
 
 ### oush, pop
