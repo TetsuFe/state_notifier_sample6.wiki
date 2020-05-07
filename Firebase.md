@@ -1,0 +1,45 @@
+firebaseプロジェクトを作成し、以下の変更を加える（apiKeyなどは firebase console の 「プロジェクトを設定」から確認）
+
+main.dart
+```dart
+import 'package:firebase/firebase.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_state_management/app.dart';
+
+void main() {
+  final firebaseApp = initializeApp(
+      apiKey: "xxxx",
+      authDomain: "yyyy",
+      databaseURL: "zzzz",
+      projectId: "wwww",
+      storageBucket: "vvvv",
+      messagingSenderId: "rrrr",
+      appId: "qqqq",
+      measurementId: "mmmm");
+
+  analytics(firebaseApp);
+  runApp(RootApp());
+}
+```
+
+
+web/index.html
+```dart
+<body>
+  <!-- This script installs service_worker.js to provide PWA functionality to
+       application. For more information, see:
+       https://developers.google.com/web/fundamentals/primers/service-workers -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('flutter_service_worker.js');
+      });
+    }
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/7.14.2/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/7.14.2/firebase-analytics.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/7.14.2/firebase-firestore.js"></script>
+  <script src="main.dart.js" type="application/javascript"></script>
+</body>
+</html>
+```
