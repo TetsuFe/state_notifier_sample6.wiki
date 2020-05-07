@@ -26,6 +26,8 @@ abstract class Story with _$Story {
 }
 ```
 
+コード生成
+
 ```zsh
 $ flutter pub pub run build_runner build --delete-conflicting-outputs
 ```
