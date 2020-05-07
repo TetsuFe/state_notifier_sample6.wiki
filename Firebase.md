@@ -49,6 +49,10 @@ web/index.html
 firebase 7.3.0
 
 firestore
+https://github.com/FirebaseExtended/firebase-dart/blob/master/example/firestore/index.dart
+
+ドキュメントは古いようだったので、exampleのコードを参考にしました
+
 ```dart
 import 'package:firebase/firebase.dart' as fb;
 import 'package:firebase/firestore.dart';
