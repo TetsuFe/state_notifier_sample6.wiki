@@ -45,3 +45,18 @@ web/index.html
 </body>
 </html>
 ```
+
+firebase 7.3.0
+
+firestore
+```dart
+import 'package:firebase/firebase.dart' as fb;
+import 'package:firebase/firestore.dart';
+
+class StoryApi {
+  Stream<QuerySnapshot> getStoryList() {
+    return fb.firestore().collection('stories').onSnapshot;
+  }
+}
+
+```
