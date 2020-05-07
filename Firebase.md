@@ -1,3 +1,5 @@
+https://pub.dev/packages/firebase
+
 firebaseプロジェクトを作成し、以下の変更を加える（apiKeyなどは firebase console の 「プロジェクトを設定」から確認）
 
 main.dart
