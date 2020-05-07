@@ -68,3 +68,23 @@ class StoryApi {
   }
 }\
 ```
+
+リスト取得の際の工夫
+
+```dart
+  Future<List<Sentence>> getStorySentenceList(String storyId) async {
+    try {
+      final storySentenceListReference = await fb
+          .firestore()
+          .collection('storySentenceLists')
+          .doc(storyId)
+          .get();
+      final storySentenceListDocument = storySentenceListReference.data();
+      final storySentenceList =
+          storySentenceListDocument['sentenceList'] as List<dynamic>; // 1段階目のキャスト。一気にはできない
+      return storySentenceList
+          .cast<Map<String, dynamic>>() // 2段階目のキャスト。
+          .map((e) => Sentence.fromJson(e))
+          .toList();
+
+```
