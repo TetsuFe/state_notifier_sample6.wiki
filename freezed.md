@@ -34,3 +34,5 @@ https://pub.dev/packages/freezed#fromjsontojson
 ```zsh
 $ flutter pub pub run build_runner build --delete-conflicting-outputs
 ```
+
+たまに失敗する時があるので、その時は自動生成されたコードを一旦削除してやり直すと良い。
