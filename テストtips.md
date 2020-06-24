@@ -69,3 +69,30 @@ void main() {
     provideMockedNetworkImages(() async {
       // 普通にテストできる
 ```
+
+
+
+## ProviderとMockitoを使ったテスト
+
+```
+import 'package:flutter_state_management/user_question_chat/models/user_question_chat_api.dart';
+import 'package:flutter_state_management/user_question_chat/widgets/user_question_chat.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mockito/mockito.dart';
+import 'package:provider/provider.dart';
+
+class MockUserQuestionChatApi extends Mock implements UserQuestionChatApi {}
+
+void main() {
+  testWidgets('chat list displaying widget test', (tester) async {
+    tester.pumpWidget(
+      # ここでテストしたいコードに出てくる型を指定
+      Provider<UserQuestionChatApi>(
+        child: MessageListView(),
+        # 実際に注入するのは Mock
+        create: (context) => MockUserQuestionChatApi(), 
+      ),
+    );
+  });
+}
+```
