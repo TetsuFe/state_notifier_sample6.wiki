@@ -96,3 +96,7 @@ void main() {
   });
 }
 ```
+
+## textDirection関係のwarning
+
+https://stackoverflow.com/questions/53676526/textdirection-null-assert-is-not-null-listtile
